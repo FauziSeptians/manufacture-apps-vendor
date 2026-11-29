@@ -11,12 +11,6 @@ export const TEAM_DATA = [
     imageClass: '!object-cover !object-[50%_20%] mt-8',
   },
   {
-    name: 'Marwan',
-    role: 'Head of Marketing',
-    image: '/assets/teams/marwan.png',
-    imageClass: '!object-center scale-[90%] mt-8 group-hover:!scale-[100%]',
-  },
-  {
     name: 'Abdul Kamal',
     role: 'Head of SCM',
     image: '/assets/teams/kamal.png',

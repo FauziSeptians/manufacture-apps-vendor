@@ -1,6 +1,6 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import SafeImage from '@/components/atom/ImageOptimize';
 import { product } from '@/data/product';
 import { PRODUCT_PAGES } from '@/data/productPages';
 
@@ -46,12 +46,13 @@ export default function ProductIndexPage() {
                   href={`/produk/${p.slug}`}
                   className="group block overflow-hidden rounded-3xl bg-slate-50 transition hover:bg-slate-100"
                 >
-                  <Image
+                  <SafeImage
                     src={items[0].url}
                     alt={`${p.name} custom produksi OEM Wartiwan Industri Bandung`}
                     width={800}
                     height={1000}
-                    className="aspect-[4/5] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    wrapperClassName="aspect-[4/5] w-full"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <div className="p-5">
                     <h2 className="text-lg font-bold text-slate-900">

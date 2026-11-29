@@ -1,5 +1,5 @@
-import Image from 'next/image';
 import Link from 'next/link';
+import SafeImage from '@/components/atom/ImageOptimize';
 import { ArrowUpRightIcon } from '@/components/atom/PillButton';
 import { SectionLabel } from '@/components/atom/SectionLabel';
 import { Parallax } from '@/components/motion/Parallax';
@@ -50,7 +50,7 @@ export default function CatalogSection() {
                 distance={20}
                 className="relative aspect-[4/5] w-full overflow-hidden rounded-[4px] bg-black/5"
               >
-                <Image
+                <SafeImage
                   src={category.image}
                   alt={`${category.name} — Produksi PT Wartiwan Industri Nusantara`}
                   fill

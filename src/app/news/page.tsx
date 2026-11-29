@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
+import SafeImage from '@/components/atom/ImageOptimize';
 import { PillButton } from '@/components/atom/PillButton';
 import { SectionLabel } from '@/components/atom/SectionLabel';
 import { Reveal } from '@/components/motion/Reveal';
@@ -57,7 +57,7 @@ export default function NewsIndexPage() {
                   {post.category} · {post.date}
                 </SectionLabel>
                 <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[4px] bg-black/5">
-                  <Image
+                  <SafeImage
                     src={post.image}
                     alt={post.title}
                     fill

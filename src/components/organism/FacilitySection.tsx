@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import SafeImage from '@/components/atom/ImageOptimize';
 import { SectionLabel } from '@/components/atom/SectionLabel';
 import { Parallax } from '@/components/motion/Parallax';
 import { Reveal } from '@/components/motion/Reveal';
@@ -34,7 +34,7 @@ export default function FacilitySection() {
                 distance={32}
                 className={`relative aspect-[4/5] w-full overflow-hidden rounded-[4px] ${TONE_MAP[item.tone]}`}
               >
-                <Image
+                <SafeImage
                   src={item.image}
                   alt={item.alt}
                   fill

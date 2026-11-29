@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import SafeImage from '@/components/atom/ImageOptimize';
 import { PillButton } from '@/components/atom/PillButton';
 import { SectionLabel } from '@/components/atom/SectionLabel';
 import { Reveal } from '@/components/motion/Reveal';
@@ -39,10 +39,11 @@ export default function PartnerSection() {
               className="group flex min-h-[104px] flex-col items-center justify-center gap-2 border-r-[1.5px] border-b-[1.5px] border-[var(--ink)] p-3 text-center transition-colors duration-200 hover:bg-black/[0.04]"
             >
               <div className="relative h-10 w-24">
-                <Image
+                <SafeImage
                   src={brand.logo}
                   alt={`Logo ${brand.name}`}
                   fill
+                  compact
                   sizes="96px"
                   className="object-contain opacity-90 grayscale contrast-125 mix-blend-multiply transition-transform duration-300 ease-out motion-safe:group-hover:scale-110"
                 />

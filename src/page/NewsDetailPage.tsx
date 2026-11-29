@@ -1,6 +1,6 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import SafeImage from '@/components/atom/ImageOptimize';
 import { ArrowUpRightIcon } from '@/components/atom/PillButton';
 import { SectionLabel } from '@/components/atom/SectionLabel';
 import { Reveal } from '@/components/motion/Reveal';
@@ -51,7 +51,7 @@ export default function NewsDetailPage({
       <section className="px-[clamp(16px,4vw,64px)] py-16">
         <div className="mx-auto max-w-4xl">
           <div className="relative mb-12 aspect-[16/9] w-full overflow-hidden rounded-[4px] bg-[var(--silver-light)]">
-            <Image
+            <SafeImage
               src={post.image}
               alt={post.title}
               fill

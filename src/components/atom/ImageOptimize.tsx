@@ -1,51 +1,124 @@
-import { classNames } from '@/utils/classNames';
-import { ImageIcon } from 'lucide-react';
-import Image from 'next/image';
-import { useState } from 'react';
+'use client';
 
-type OptimizedImageProps = {
+import { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
+import { ImageOff } from 'lucide-react';
+import { cn } from '@/lib/utils';
+
+type SafeImageProps = {
   src: string;
   alt: string;
-  width: number;
-  height: number;
+  fill?: boolean;
+  width?: number;
+  height?: number;
+  sizes?: string;
   priority?: boolean;
+  quality?: number;
   className?: string;
+  wrapperClassName?: string;
+  compact?: boolean;
   onClick?: () => void;
-} & React.HTMLAttributes<HTMLDivElement>;
+};
 
-export default function ImageOptimize({
+export function SafeImage({
   src,
   alt,
+  fill = false,
   width,
   height,
+  sizes,
   priority = false,
+  quality = 90,
   className = '',
+  wrapperClassName = '',
+  compact = false,
   onClick,
-  ...rest
-}: OptimizedImageProps) {
+}: SafeImageProps) {
+  const [isLoaded, setIsLoaded] = useState(false);
   const [hasError, setHasError] = useState(false);
+  const imgRef = useRef<HTMLImageElement | null>(null);
 
-  return hasError ? (
-    <div
-      className={classNames(
-        'flex items-center justify-center bg-gray-100 text-gray-500',
-        className
+  useEffect(() => {
+    setIsLoaded(false);
+    setHasError(false);
+
+    const img = imgRef.current;
+    if (img && img.complete) {
+      if (img.naturalWidth > 0) {
+        setIsLoaded(true);
+      } else {
+        setHasError(true);
+      }
+    }
+  }, [src]);
+
+  const content = (
+    <>
+      {/* Loading Skeleton */}
+      {!isLoaded && !hasError && (
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 z-10 animate-pulse bg-[var(--silver)]/70"
+        />
       )}
-    >
-      <ImageIcon size={96} />
+
+      {/* Error Fallback */}
+      {hasError ? (
+        <div
+          role="img"
+          aria-label={alt}
+          className={cn(
+            'flex h-full w-full flex-col items-center justify-center gap-2 bg-[var(--silver-light)] p-3 text-center text-[var(--muted)]',
+            fill && 'absolute inset-0'
+          )}
+        >
+          <ImageOff
+            size={compact ? 18 : 28}
+            strokeWidth={1.5}
+            aria-hidden="true"
+          />
+          {!compact && (
+            <span className="text-[11px] font-medium tracking-[0.08em] uppercase">
+              Gambar tidak tersedia
+            </span>
+          )}
+        </div>
+      ) : (
+        <Image
+          ref={imgRef}
+          src={src}
+          alt={alt}
+          fill={fill}
+          width={fill ? undefined : width}
+          height={fill ? undefined : height}
+          sizes={sizes}
+          priority={priority}
+          quality={quality}
+          onLoad={() => setIsLoaded(true)}
+          onError={() => {
+            setHasError(true);
+            setIsLoaded(true);
+          }}
+          onClick={onClick}
+          className={cn(
+            className,
+            'transition-[opacity,transform] duration-500 ease-out',
+            isLoaded ? 'opacity-100' : 'opacity-0'
+          )}
+        />
+      )}
+    </>
+  );
+
+  if (fill) {
+    return content;
+  }
+
+  return (
+    <div className={cn('relative overflow-hidden', wrapperClassName)}>
+      {content}
     </div>
-  ) : (
-    <Image
-      src={src}
-      alt={alt}
-      width={width}
-      height={height}
-      priority={priority}
-      quality={90}
-      className={classNames(className, 'cursor-pointer')}
-      onError={() => setHasError(true)}
-      onClick={onClick}
-      {...rest}
-    />
   );
 }
+
+export default SafeImage;

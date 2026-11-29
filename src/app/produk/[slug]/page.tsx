@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Script from 'next/script';
+import SafeImage from '@/components/atom/ImageOptimize';
 import { PillButton } from '@/components/atom/PillButton';
 import { SectionLabel } from '@/components/atom/SectionLabel';
 import { Reveal } from '@/components/motion/Reveal';
@@ -134,7 +134,7 @@ export default async function ProductCategoryPage({ params }: Props) {
             <StaggerItem key={item.title}>
               <article className="group flex h-full flex-col justify-between gap-4 rounded-[4px] border-[1.5px] border-[var(--ink)] bg-[var(--paper)] p-4 transition-transform duration-300 ease-out motion-safe:hover:-translate-y-1 motion-safe:hover:scale-[1.015]">
                 <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[4px] bg-[var(--silver-light)]">
-                  <Image
+                  <SafeImage
                     src={item.url}
                     alt={`${item.title} — ${category.name} PT Wartiwan Industri Nusantara`}
                     fill

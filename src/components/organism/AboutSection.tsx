@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import SafeImage from '@/components/atom/ImageOptimize';
 import { SectionLabel } from '@/components/atom/SectionLabel';
 import { Reveal } from '@/components/motion/Reveal';
 import { Stagger, StaggerItem } from '@/components/motion/Stagger';
@@ -57,7 +57,7 @@ export default function AboutSection() {
           <StaggerItem key={person.name}>
             <figure className="group m-0 flex flex-col gap-3 transition-transform duration-300 ease-out motion-safe:hover:-translate-y-1">
               <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[4px] bg-[var(--silver)]">
-                <Image
+                <SafeImage
                   src={person.image}
                   alt={`${person.name} — ${person.role}`}
                   fill
