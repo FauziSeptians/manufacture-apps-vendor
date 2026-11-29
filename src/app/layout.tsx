@@ -1,41 +1,58 @@
 import DictionaryProvider from '@/components/providers/DictionaryProvider';
 import ReactQueryProvider from '@/components/providers/ReactQueryProvider';
 import LayoutTemplates from '@/components/templates/LayoutTemplates';
+import { CATEGORIES, FAQ_ITEMS } from '@/data/content';
 import { getDictionary, Locale } from '@/lib/dictionary';
 import '@/styles/globals.css';
-import { classNames } from '@/utils/classNames';
 import { HeroUIProvider } from '@heroui/system';
 import type { Metadata } from 'next';
+import { Anton, Inter } from 'next/font/google';
 import { cookies } from 'next/headers';
 import Script from 'next/script';
 
-const SITE_DESCRIPTION =
-  'Pabrik tas di Bandung untuk brand fashion & merchandise. Konveksi tas B2B & OEM: backpack, tote bag, sling bag, waistbag. Minimal order 50 pcs, kapasitas 10.000+ unit/bulan. Produksi custom bordir & sablon.';
+const anton = Anton({
+  weight: '400',
+  subsets: ['latin'],
+  variable: '--font-anton',
+  display: 'swap',
+});
+
+const inter = Inter({
+  weight: ['400', '500', '600'],
+  subsets: ['latin'],
+  variable: '--font-inter',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.wartiwanindustri.com/'),
   title: {
     default:
-      'Pabrik Tas Bandung | Konveksi Tas B2B & OEM - Wartiwan Industri Nusantara',
-    template: '%s | Wartiwan Industri Nusantara',
+      'PT. Wartiwan Industri Nusantara | Pabrik & Manufaktur Tas Brand Fashion Bandung, Jawa Barat',
+    template: '%s | Pabrik Tas Bandung — Wartiwan Industri',
   },
-  description: SITE_DESCRIPTION,
+  description:
+    'Pabrik & manufaktur tas B2B/OEM untuk brand fashion di Bandung dan Jawa Barat sejak 2001. Kapasitas 10.000+ unit/bulan, minimal order 50 pcs. Partner resmi 3Second, Greenlight, dan Mills.',
   keywords: [
     'Pabrik Tas Bandung',
+    'Manufaktur Tas Bandung',
+    'Manufaktur Tas Jawa Barat',
+    'Pabrik Tas Brand Fashion Bandung',
+    'Vendor Tas Brand Fashion Jawa Barat',
+    'Konveksi Tas B2B Bandung',
+    'Maklon Tas Bandung',
+    'Jasa Pembuatan Tas Custom Bandung',
     'Vendor Tas 3Second',
     'Supplier Tas Mills',
-    'Konveksi Tas B2B',
     'Manufaktur Tas Lokal Kualitas Ekspor',
     'Custom Backpack Manufacturer Indonesia',
-    'Jasa Pembuatan Tas Custom',
     'Produksi Tas Skala Besar',
     'Original Equipment Manufacturer Tas',
     'Wartiwan Industri Nusantara',
     'Wartiwan Industrial',
     'Wartiwan Industri',
-    'Wartiwan Industri Nusantara Tas',
     'Tas Custom Bandung',
-    'Konveksi Tas Terbaik',
+    'Konveksi Tas Terbaik Jawa Barat',
   ],
   robots: {
     index: true,
@@ -54,26 +71,28 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     url: 'https://www.wartiwanindustri.com/',
-    title: 'Pabrik Tas Bandung | Konveksi Tas B2B & OEM - Wartiwan Industri',
+    title:
+      'PT. Wartiwan Industri Nusantara — Pabrik Tas Brand Fashion Bandung & Jawa Barat',
     description:
-      'Penyedia solusi produksi tas skala besar (OEM/B2B) untuk brand fashion. Minimal order 50 pcs, kapasitas 10rb+ unit per bulan.',
+      'Manufaktur tas spesialis B2B & OEM di Cibiru, Bandung, Jawa Barat. Kapasitas 10.000+ unit/bulan, minimal order 50 pcs. Dipercaya 3Second, Greenlight, dan Mills.',
     siteName: 'Wartiwan Industri Nusantara',
     locale: 'id_ID',
     images: [
       {
-        url: '/assets/hero.jpeg',
+        url: '/assets/facility/tempat produksi.png',
         width: 1200,
         height: 630,
-        alt: 'Fasilitas Produksi PT. Wartiwan Industri Nusantara',
+        alt: 'Fasilitas Produksi Pabrik Tas PT. Wartiwan Industri Nusantara di Bandung, Jawa Barat',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Pabrik Tas Bandung | Konveksi Tas B2B & OEM - Wartiwan Industri',
+    title:
+      'PT. Wartiwan Industri Nusantara | Pabrik Tas Brand Fashion Bandung',
     description:
-      'Konveksi tas B2B & OEM di Bandung. Backpack, tote bag, sling bag custom dengan minimal order 50 pcs.',
-    images: ['/assets/hero.jpeg'],
+      'Manufaktur tas OEM & B2B untuk brand fashion di Bandung dan Jawa Barat sejak 2001.',
+    images: ['/assets/facility/tempat produksi.png'],
   },
   category: 'manufacturing',
   alternates: {
@@ -91,67 +110,89 @@ export default async function RootLayout({
 
   const dict = await getDictionary(locale);
 
-  // JSON-LD for SEO (data kontak diambil dari section Hubungi Kami di website)
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'WebSite',
-        '@id': 'https://www.wartiwanindustri.com/#website',
-        url: 'https://www.wartiwanindustri.com/',
-        name: 'Wartiwan Industri Nusantara',
-        alternateName: ['Wartiwan Industri', 'PT WIN', 'Wartiwan Industrial'],
-        inLanguage: 'id-ID',
-        publisher: { '@id': 'https://www.wartiwanindustri.com/#organization' },
+  // JSON-LD for SEO (Organization + LocalBusiness + OfferCatalog + FAQPage)
+  const jsonLd = [
+    {
+      '@context': 'https://schema.org',
+      '@type': ['Organization', 'LocalBusiness'],
+      '@id': 'https://www.wartiwanindustri.com/#organization',
+      name: 'PT. Wartiwan Industri Nusantara',
+      alternateName: ['Wartiwan Industri', 'Pabrik Tas Wartiwan Bandung'],
+      url: 'https://www.wartiwanindustri.com/',
+      logo: 'https://www.wartiwanindustri.com/assets/logo/logo-wartiwan.png',
+      image:
+        'https://www.wartiwanindustri.com/assets/facility/tempat%20produksi.png',
+      foundingDate: '2001',
+      telephone: '+62-812-2070-9584',
+      email: 'wartiwanindustrial@gmail.com',
+      description: metadata.description,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress:
+          'Jl. Mekarjati RT 03 RW 05, Pasir Biru, Kec. Cibiru',
+        addressLocality: 'Bandung',
+        addressRegion: 'Jawa Barat',
+        postalCode: '40615',
+        addressCountry: 'ID',
       },
-      {
-        '@type': ['Organization', 'LocalBusiness'],
-        '@id': 'https://www.wartiwanindustri.com/#organization',
-        name: 'PT. Wartiwan Industri Nusantara',
-        alternateName: 'Wartiwan Industri',
-        url: 'https://www.wartiwanindustri.com/',
-        logo: 'https://www.wartiwanindustri.com/assets/logo/logo-wartiwan.png',
-        image: 'https://www.wartiwanindustri.com/assets/hero.jpeg',
-        description: SITE_DESCRIPTION,
-        email: 'wartiwanindustrial@gmail.com',
+      areaServed: [
+        { '@type': 'City', name: 'Bandung' },
+        { '@type': 'AdministrativeArea', name: 'Jawa Barat' },
+        { '@type': 'Country', name: 'Indonesia' },
+      ],
+      knowsAbout: [
+        'Manufaktur Tas Brand Fashion',
+        'Pabrik Tas OEM Bandung',
+        'Konveksi Tas B2B Jawa Barat',
+        'Produksi Tas Custom Cordura & YKK',
+      ],
+      contactPoint: {
+        '@type': 'ContactPoint',
         telephone: '+62-812-2070-9584',
+        contactType: 'sales',
         areaServed: 'ID',
-        knowsAbout: [
-          'Pabrik tas Bandung',
-          'Konveksi tas B2B',
-          'OEM tas custom',
-          'Backpack',
-          'Tote bag',
-          'Sling bag',
-          'Waistbag',
-        ],
-        contactPoint: {
-          '@type': 'ContactPoint',
-          telephone: '+62-812-2070-9584',
-          contactType: 'sales',
-          areaServed: 'ID',
-          availableLanguage: ['Indonesian', 'English'],
-        },
-        sameAs: [
-          'https://www.instagram.com/wartiwanindustri/',
-          'https://www.tiktok.com/@wartiwanindustri',
-          'https://www.linkedin.com/company/pt-wartiwan-industri-nusantara/',
-        ],
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: 'Jl. Mekarjati RT 03 RW 05, Pasir Biru, Kec. Cibiru',
-          addressLocality: 'Kota Bandung',
-          addressRegion: 'Jawa Barat',
-          postalCode: '40615',
-          addressCountry: 'ID',
-        },
+        availableLanguage: ['Indonesian', 'English'],
       },
-    ],
-  };
+      sameAs: [
+        'https://www.instagram.com/wartiwanindustri/',
+        'https://www.tiktok.com/@wartiwanindustri',
+        'https://www.linkedin.com/company/pt-wartiwan-industri-nusantara/',
+      ],
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Lini Produksi Tas Custom OEM & B2B',
+        itemListElement: CATEGORIES.map((cat, idx) => ({
+          '@type': 'Offer',
+          position: idx + 1,
+          itemOffered: {
+            '@type': 'Service',
+            name: `Produksi ${cat.name} Custom Bandung`,
+            description: cat.desc,
+            url: `https://www.wartiwanindustri.com/produk/${cat.slug}`,
+          },
+        })),
+      },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: FAQ_ITEMS.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.a,
+        },
+      })),
+    },
+  ];
 
   return (
-    <html lang={locale}>
-      <body className={classNames('antialiased', 'font-custom')}>
+    <html lang="id" className={`${anton.variable} ${inter.variable}`}>
+      <body
+        data-palette="emas-perak"
+        className="bg-[var(--paper)] text-[var(--ink)] antialiased"
+      >
         <Script
           id="json-ld"
           type="application/ld+json"

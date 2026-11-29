@@ -1,167 +1,176 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import type { Metadata } from 'next';
+import Script from 'next/script';
+import { PillButton } from '@/components/atom/PillButton';
+import { SectionLabel } from '@/components/atom/SectionLabel';
+import { Reveal } from '@/components/motion/Reveal';
+import { Stagger, StaggerItem } from '@/components/motion/Stagger';
+import { CATEGORIES } from '@/data/content';
 import { product } from '@/data/product';
-import {
-  PRODUCT_PAGES,
-  getProductPage,
-  type ProductPage,
-} from '@/data/productPages';
 
-type Props = { params: Promise<{ slug: string }> };
-
-const BASE_URL = 'https://www.wartiwanindustri.com';
-const WA_URL = 'https://wa.me/6281220709584';
+type Props = {
+  params: Promise<{ slug: string }>;
+};
 
 export function generateStaticParams() {
-  return PRODUCT_PAGES.map((p) => ({ slug: p.slug }));
-}
-
-function getDescription(page: ProductPage) {
-  return product[page.key][0].description.id;
+  return CATEGORIES.map((c) => ({ slug: c.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const page = getProductPage(slug);
-  if (!page) return {};
+  const category = CATEGORIES.find((c) => c.slug === slug);
+  if (!category) return {};
 
-  const items = product[page.key];
-  const description = `${page.heading}. Konveksi ${page.name.toLowerCase()} B2B & OEM dengan minimal order 50 pcs, bordir dan sablon logo. Pilihan ${items.length} model di katalog Wartiwan Industri Nusantara.`;
+  const title = `Pabrik ${category.name} Custom Bandung & Jawa Barat`;
+  const description = `${category.desc} Minimal order 50 pcs. Produksi OEM & B2B langsung di pabrik tas PT. Wartiwan Industri Nusantara Bandung, Jawa Barat.`;
+  const canonicalUrl = `https://www.wartiwanindustri.com/produk/${slug}`;
 
   return {
-    title: { absolute: page.metaTitle },
+    title,
     description,
-    alternates: { canonical: `/produk/${page.slug}` },
+    alternates: {
+      canonical: canonicalUrl,
+    },
     openGraph: {
-      type: 'website',
-      url: `/produk/${page.slug}`,
-      title: { absolute: page.metaTitle },
+      title,
       description,
-      images: [items[0].url],
+      url: canonicalUrl,
+      images: [category.image],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [category.image],
     },
   };
 }
 
 export default async function ProductCategoryPage({ params }: Props) {
   const { slug } = await params;
-  const page = getProductPage(slug);
-  if (!page) notFound();
+  const category = CATEGORIES.find((c) => c.slug === slug);
 
-  const items = product[page.key];
-  const others = PRODUCT_PAGES.filter((p) => p.slug !== page.slug);
+  if (!category) {
+    notFound();
+  }
+
+  const items = product[category.productKey] || [];
+  const otherCategories = CATEGORIES.filter((c) => c.slug !== slug);
 
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@graph': [
+    '@type': 'BreadcrumbList',
+    itemListElement: [
       {
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Beranda', item: BASE_URL },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: page.name,
-            item: `${BASE_URL}/produk/${page.slug}`,
-          },
-        ],
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Beranda',
+        item: 'https://www.wartiwanindustri.com/',
       },
       {
-        '@type': 'CollectionPage',
-        name: page.heading,
-        url: `${BASE_URL}/produk/${page.slug}`,
-        isPartOf: { '@id': `${BASE_URL}/#website` },
-        about: `${page.name} custom OEM`,
-        provider: { '@id': `${BASE_URL}/#organization` },
+        '@type': 'ListItem',
+        position: 2,
+        name: category.name,
+        item: `https://www.wartiwanindustri.com/produk/${category.slug}`,
       },
     ],
   };
 
   return (
-    <main className="min-h-screen bg-white pb-24">
-      <script
+    <div className="min-h-screen bg-[var(--paper)] text-[var(--ink)]">
+      <Script
+        id={`breadcrumb-${category.slug}`}
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <div className="container mx-auto px-6 pt-32 pb-12">
-        <nav aria-label="Breadcrumb" className="mb-8 text-sm text-slate-500">
-          <Link href="/" className="font-semibold text-amber-600">
-            Beranda
-          </Link>{' '}
-          / <span>{page.name}</span>
-        </nav>
-
-        <div className="max-w-3xl">
-          <p className="text-xs font-bold tracking-[0.4em] text-amber-500 uppercase">
-            Konveksi Tas B2B &amp; OEM
-          </p>
-          <h1 className="mt-4 text-4xl leading-[1.1] font-bold text-slate-900 uppercase md:text-6xl">
-            {page.heading}
-          </h1>
-          <p className="mt-6 text-lg leading-8 text-slate-600">
-            {getDescription(page)}
-          </p>
-
-          <ul className="mt-8 flex flex-col gap-2 text-slate-700">
-            <li>Minimal order 50 pcs per artikel</li>
-            <li>Branding kustom: bordir dan sablon logo</li>
-            <li>Produksi di Cibiru, Kota Bandung</li>
-          </ul>
-
-          <a
-            href={WA_URL}
-            className="mt-10 inline-block rounded-full bg-slate-900 px-8 py-4 text-sm font-bold tracking-widest text-white uppercase hover:bg-slate-700"
+      {/* Header Banner */}
+      <section className="border-b-[1.5px] border-[var(--ink)] bg-[var(--hero-bg)] px-[clamp(16px,4vw,64px)] py-16 text-[var(--hero-fg)]">
+        <div className="mb-8">
+          <Link
+            href="/#produk"
+            className="inline-flex min-h-[44px] items-center text-[13px] font-medium tracking-[0.12em] uppercase transition-opacity hover:opacity-65"
           >
-            Konsultasi via WhatsApp
-          </a>
+            ← Kembali ke Katalog
+          </Link>
         </div>
-      </div>
 
-      <section className="container mx-auto px-6 py-12">
-        <h2 className="mb-8 text-2xl font-bold text-slate-900">
-          Katalog {page.name} ({items.length} model)
-        </h2>
-        <div className="grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-4">
-          {items.map((item) => (
-            <figure
-              key={item.url}
-              className="overflow-hidden rounded-3xl bg-slate-50"
-            >
-              <Image
-                src={item.url}
-                alt={`${item.title} - ${page.name} custom produksi OEM Wartiwan Industri Bandung`}
-                width={800}
-                height={1000}
-                loading="lazy"
-                className="aspect-[4/5] w-full object-cover"
-              />
-              <figcaption className="p-4 text-sm font-semibold text-slate-800">
-                {item.title}
-              </figcaption>
-            </figure>
+        <Reveal className="flex flex-wrap items-end justify-between gap-8">
+          <div>
+            <SectionLabel>
+              {category.n} — Koleksi {category.name}
+            </SectionLabel>
+            <h1 className="font-display mt-3 text-[clamp(48px,8vw,120px)] leading-[0.95] font-normal uppercase">
+              {category.name}
+            </h1>
+          </div>
+          <div className="flex max-w-[440px] flex-col gap-4">
+            <p className="m-0 text-[17px] leading-[1.5]">{category.desc}</p>
+            <div className="text-[14px] font-medium">
+              Minimal order 50 pcs · Custom bordir, sablon &amp; material
+            </div>
+            <div>
+              <PillButton href="/#kontak" variant="solid">
+                Minta Sampel {category.name}
+              </PillButton>
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* Product Grid */}
+      <section className="px-[clamp(16px,4vw,64px)] py-20">
+        <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
+          <SectionLabel>{items.length} Artikel tersedia</SectionLabel>
+          <span className="text-[14px] text-[var(--muted)]">
+            Semua artikel dapat disesuaikan spesifikasi &amp; brandingnya
+          </span>
+        </div>
+
+        <Stagger className="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-6">
+          {items.map((item, idx) => (
+            <StaggerItem key={item.title}>
+              <article className="group flex h-full flex-col justify-between gap-4 rounded-[4px] border-[1.5px] border-[var(--ink)] bg-[var(--paper)] p-4 transition-transform duration-300 ease-out motion-safe:hover:-translate-y-1 motion-safe:hover:scale-[1.015]">
+                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[4px] bg-[var(--silver-light)]">
+                  <Image
+                    src={item.url}
+                    alt={`${item.title} — ${category.name} PT Wartiwan Industri Nusantara`}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-105"
+                  />
+                </div>
+                <div className="flex flex-col gap-2 pt-1">
+                  <div className="flex items-center justify-between text-[12px] font-medium tracking-[0.08em] text-[var(--muted)] uppercase">
+                    <span>{String(idx + 1).padStart(2, '0')}</span>
+                    <span>MOQ 50 pcs</span>
+                  </div>
+                  <h2 className="font-display text-[28px] leading-none font-normal uppercase">
+                    {item.title}
+                  </h2>
+                  <p className="m-0 line-clamp-3 text-[14px] text-[var(--muted)]">
+                    {item.description.id}
+                  </p>
+                </div>
+              </article>
+            </StaggerItem>
+          ))}
+        </Stagger>
+      </section>
+
+      {/* Other Categories */}
+      <section className="border-t-[1.5px] border-[var(--ink)] bg-[var(--silver-light)] px-[clamp(16px,4vw,64px)] py-16">
+        <SectionLabel className="mb-6">Kategori lainnya</SectionLabel>
+        <div className="flex flex-wrap gap-3">
+          {otherCategories.map((cat) => (
+            <PillButton key={cat.slug} href={`/produk/${cat.slug}`} arrow>
+              {cat.name}
+            </PillButton>
           ))}
         </div>
       </section>
-
-      <section className="container mx-auto px-6 py-12">
-        <h2 className="mb-4 text-xl font-bold text-slate-900">
-          Jenis tas lainnya
-        </h2>
-        <ul className="flex flex-wrap gap-3">
-          {others.map((p) => (
-            <li key={p.slug}>
-              <Link
-                href={`/produk/${p.slug}`}
-                className="rounded-full border border-slate-200 px-5 py-2 text-sm font-semibold text-slate-700 hover:border-amber-500 hover:text-amber-600"
-              >
-                {p.name}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-    </main>
+    </div>
   );
 }

@@ -1,112 +1,44 @@
-'use client';
+import { SectionLabel } from '@/components/atom/SectionLabel';
+import { DrawLine } from '@/components/motion/ProcessProgress';
+import { Reveal } from '@/components/motion/Reveal';
+import { Stagger, StaggerItem } from '@/components/motion/Stagger';
+import { HIGHLIGHT_MATERIALS } from '@/data/content';
 
-import { MATERIALS } from '@/data/materials';
-import { AnimatePresence, motion } from 'framer-motion';
-import { useEffect, useState } from 'react';
-import ImageOptimize from '@/components/atom/ImageOptimize';
-import { Typography } from '@/components/ui/Typography';
-import type { Dictionary } from '@/lib/dictionary';
-
-export default function MaterialSection({ dict }: { dict: Dictionary }) {
-  const [indices, setIndices] = useState([0, 1, 2, 3]);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setIndices((prev) => prev.map((idx) => (idx + 1) % MATERIALS.length));
-    }, 8000);
-    return () => clearInterval(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [MATERIALS.length]);
-
-  // Layout logic: Mengikuti gaya asimetris namun tetap rapi
-  const gridConfigs = [
-    'md:col-span-7 md:row-span-2 h-[400px] md:h-full', // Hero Material
-    'md:col-span-5 md:row-span-1 h-[250px] md:h-full', // Side Material 1
-    'md:col-span-5 md:row-span-1 h-[250px] md:h-full', // Side Material 2
-  ];
-
-  // Kita hanya ambil 3 slot agar grid asimetris 7:5 terlihat konsisten dengan Facility
-  const displayIndices = indices.slice(0, 3);
-
+export default function MaterialSection() {
   return (
-    <section className="overflow-hidden bg-white py-24" id="materials">
-      <div className="container mx-auto px-6">
-        {/* Header Section: Persis gaya Facility Section */}
-        <div className="mb-16">
-          <Typography>
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="mb-4 flex items-center gap-4"
-            >
-              <div className="h-[2px] w-12 bg-amber-500"></div>
-              <span className="text-sm font-bold tracking-widest text-amber-500 uppercase">
-                {dict.Material.kicker}
-              </span>
-            </motion.div>
+    <section
+      id="material"
+      className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-x-16 gap-y-14 bg-[var(--paper)] px-[clamp(16px,4vw,64px)] py-24"
+    >
+      <Reveal>
+        <SectionLabel>04 — Material</SectionLabel>
+        <h2 className="font-display mt-3 mb-6 text-[clamp(44px,6vw,88px)] leading-[0.95] font-normal text-[var(--ink)] uppercase">
+          Material teknis,
+          <br />
+          jahitan presisi.
+        </h2>
+        <p className="m-0 max-w-[420px] text-[var(--muted)]">
+          Kami memakai material Cordura dan aksesoris YKK serta acetal untuk tas
+          yang tahan dipakai harian.
+        </p>
+      </Reveal>
 
-            <Typography.Title className="text-4xl font-black tracking-tighter text-slate-900 uppercase md:text-6xl">
-              {dict.Material.title} <br />
-              <span className="text-amber-500">
-                {dict.Material.titleHighlight}
-              </span>
-            </Typography.Title>
-
-            <Typography.P className="mt-6 max-w-2xl text-lg text-slate-500">
-              {dict.Material.description}
-            </Typography.P>
-          </Typography>
-        </div>
-
-        {/* Bento Grid: Konsisten dengan 12-kolom Facility Section */}
-        <div className="grid grid-cols-1 gap-6 md:h-[700px] md:grid-cols-12">
-          {displayIndices.map((materialIdx, gridIdx) => (
-            <motion.div
-              key={gridIdx}
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: gridIdx * 0.1 }}
-              className={`group relative overflow-hidden rounded-[2rem] bg-slate-100 shadow-sm ${gridConfigs[gridIdx] || 'md:col-span-4'}`}
-            >
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={MATERIALS[materialIdx].src}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.8 }}
-                  className="absolute inset-0 h-full w-full"
-                >
-                  <ImageOptimize
-                    src={MATERIALS[materialIdx].src}
-                    alt={MATERIALS[materialIdx].title}
-                    width={1200}
-                    height={800}
-                    className="h-full w-full object-cover transition duration-1000 group-hover:scale-110"
-                  />
-                  {/* Overlay Gradient: Gelap di bawah agar teks putih terbaca */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
-                </motion.div>
-              </AnimatePresence>
-
-              {/* Content Overlay */}
-              <div className="absolute inset-0 z-10 flex flex-col justify-end p-8">
-                <span className="mb-2 font-mono text-xs tracking-widest text-white/50 uppercase">
-                  Selected Fabric
-                </span>
-                <h3
-                  className={`font-bold text-white uppercase ${gridIdx === 0 ? 'text-3xl md:text-4xl' : 'text-xl md:text-2xl'}`}
-                >
-                  {MATERIALS[materialIdx].title}
-                </h3>
+      <Stagger className="flex flex-col">
+        {HIGHLIGHT_MATERIALS.map((mat) => (
+          <StaggerItem key={mat.name}>
+            <DrawLine />
+            <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 py-6">
+              <div className="font-display text-[36px] leading-none text-[var(--ink)] uppercase">
+                {mat.name}
               </div>
-            </motion.div>
-          ))}
-        </div>
-      </div>
+              <div className="max-w-[300px] text-[15px] text-[var(--muted)]">
+                {mat.desc}
+              </div>
+            </div>
+          </StaggerItem>
+        ))}
+        <DrawLine />
+      </Stagger>
     </section>
   );
 }
-

@@ -1,11 +1,46 @@
-@theme {
-  --color-primary: #2563eb;
-  --color-primary-light: #3b82f6;
-  --color-primary-dark: #1e40af;
-  --color-danger: #dc2626;
-  /* Token baru untuk secondary color */
-  --color-secondary: #c7d6ed;
-  --color-ternary: #f8f9fd;
-  /* Opsional: Jika ingin menambahkan varian seperti primary */
-  --color-secondary-dark: #a5b9da;
+/* Wartiwan Editorial Industrial Design Tokens */
+:root,
+[data-palette='emas-perak'] {
+  --paper: #fafaf8;
+  --ink: #16161a;
+  --muted: #4a4d52;
+  --gold: #c9a24a;
+  --gold-on-dark: #d9b45a;
+  --gold-light: #f0e4c3;
+  --silver: #cdd0d4;
+  --silver-light: #e3e5e8;
+  --on-dark-muted: #c9ccd0;
+  --focus-ring: #2b6cb0;
+
+  /* Theme-mapped semantic tokens (Varian A: Emas & Perak - default) */
+  --hero-bg: var(--gold);
+  --hero-fg: var(--ink);
+  --hero-word: var(--ink);
+  --partner-bg: var(--silver-light);
+  --contact-bg: var(--gold);
+  --contact-fg: var(--ink);
+  --contact-btn-bg: var(--ink);
+  --contact-btn-fg: var(--paper);
+}
+
+[data-palette='perak-emas'] {
+  --hero-bg: var(--silver);
+  --hero-fg: var(--ink);
+  --hero-word: var(--ink);
+  --partner-bg: var(--gold-light);
+  --contact-bg: var(--silver);
+  --contact-fg: var(--ink);
+  --contact-btn-bg: var(--ink);
+  --contact-btn-fg: var(--paper);
+}
+
+[data-palette='emas-hitam'] {
+  --hero-bg: var(--ink);
+  --hero-fg: var(--paper);
+  --hero-word: var(--gold-on-dark);
+  --partner-bg: var(--silver-light);
+  --contact-bg: var(--ink);
+  --contact-fg: var(--paper);
+  --contact-btn-bg: var(--gold-on-dark);
+  --contact-btn-fg: var(--ink);
 }

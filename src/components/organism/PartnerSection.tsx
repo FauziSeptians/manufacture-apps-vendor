@@ -1,73 +1,59 @@
-'use client';
+import Image from 'next/image';
+import { PillButton } from '@/components/atom/PillButton';
+import { SectionLabel } from '@/components/atom/SectionLabel';
+import { Reveal } from '@/components/motion/Reveal';
+import { Stagger, StaggerItem } from '@/components/motion/Stagger';
+import { PARTNER_BRANDS } from '@/data/content';
 
-import { Card, CardContent } from '@/components/ui/card';
-import { PARTNERS } from '@/data/partners';
-import { motion } from 'framer-motion';
-import ImageOptimize from '@/components/atom/ImageOptimize';
-import { Typography } from '@/components/ui/Typography';
-import type { Dictionary } from '@/lib/dictionary';
-
-export default function PartnerSection({ dict }: { dict: Dictionary }) {
+export default function PartnerSection() {
   return (
-    <section className="bg-background py-24" id="partner">
-      <div className="container mx-auto px-6">
-        {/* HEADER */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mx-auto mb-20 max-w-3xl text-center"
-        >
-          <Typography>
-            <Typography.Kicker className="text-amber-500">
-              {dict.Partner.kicker}
-            </Typography.Kicker>
-
-            <Typography.Title className="text-3xl sm:text-4xl md:text-5xl">
-              {dict.Partner.title}{' '}
-              <Typography.Highlight>
-                {dict.Partner.titleHighlight}
-              </Typography.Highlight>
-            </Typography.Title>
-
-            <Typography.P className="mx-auto mt-4 max-w-xl">
-              {dict.Partner.description}
-            </Typography.P>
-          </Typography>
-        </motion.div>
-
-        {/* LOGO GRID */}
-        <div className="flex flex-wrap justify-center gap-6">
-          {PARTNERS.map((partner, idx) => (
-            <motion.div
-              key={partner.id}
-              initial={{ opacity: 0, scale: 0.8 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{
-                duration: 0.5,
-                delay: idx * 0.05,
-                ease: [0.21, 1.11, 0.81, 0.99],
-              }}
-              className="w-full sm:w-[calc(50%-1.5rem)] md:w-[calc(33.33%-1.5rem)] lg:w-[calc(20%-1.5rem)]"
-            >
-              <Card className="group bg-secondary/10 hover:bg-secondary/30 border-none shadow-none transition-all duration-500">
-                <CardContent className="flex h-32 items-center justify-center p-8">
-                  <ImageOptimize
-                    src={partner.logo}
-                    alt={partner.name}
-                    width={800} // Ukuran wajar untuk logo grid
-                    height={400}
-                    className="max-h-14 w-full object-contain opacity-40 grayscale transition-all duration-700 group-hover:scale-110 group-hover:opacity-100 group-hover:grayscale-0"
-                  />
-                </CardContent>
-              </Card>
-            </motion.div>
-          ))}
+    <section
+      id="partner"
+      className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-x-16 gap-y-14 bg-[var(--partner-bg)] px-[clamp(16px,4vw,64px)] py-24 text-[var(--ink)]"
+    >
+      <Reveal className="flex flex-col gap-5">
+        <SectionLabel>07 — Studi kasus</SectionLabel>
+        <h2 className="font-display m-0 text-[clamp(44px,6vw,88px)] leading-[0.95] font-normal uppercase">
+          Mills
+          <br />× SEA Games 2025
+        </h2>
+        <p className="m-0 max-w-[420px]">
+          Wartiwan memproduksi tas olahraga bersama Mills untuk event besar
+          seperti SEA Games 2025, NPCI, dan kejuaraan dunia senam di Jakarta.
+        </p>
+        <div>
+          <PillButton href="/news/2" variant="outline" arrow>
+            Baca selengkapnya
+          </PillButton>
         </div>
+      </Reveal>
+
+      <div>
+        <Reveal>
+          <SectionLabel className="mb-4">Dipercaya brand</SectionLabel>
+        </Reveal>
+        <Stagger className="grid grid-cols-3 border-t-[1.5px] border-l-[1.5px] border-[var(--ink)]">
+          {PARTNER_BRANDS.map((brand) => (
+            <StaggerItem
+              key={brand.name}
+              className="group flex min-h-[104px] flex-col items-center justify-center gap-2 border-r-[1.5px] border-b-[1.5px] border-[var(--ink)] p-3 text-center transition-colors duration-200 hover:bg-black/[0.04]"
+            >
+              <div className="relative h-10 w-24">
+                <Image
+                  src={brand.logo}
+                  alt={`Logo ${brand.name}`}
+                  fill
+                  sizes="96px"
+                  className="object-contain opacity-90 grayscale contrast-125 mix-blend-multiply transition-transform duration-300 ease-out motion-safe:group-hover:scale-110"
+                />
+              </div>
+              <span className="text-[11px] font-semibold tracking-[0.08em] uppercase">
+                {brand.name}
+              </span>
+            </StaggerItem>
+          ))}
+        </Stagger>
       </div>
     </section>
   );
 }
-
