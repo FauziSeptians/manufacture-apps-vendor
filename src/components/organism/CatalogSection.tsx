@@ -34,7 +34,10 @@ export default function CatalogSection() {
         </p>
       </Reveal>
 
-      <Stagger className="grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-5">
+      <Stagger
+        gap={0.05}
+        className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,250px),1fr))] gap-5"
+      >
         {CATEGORIES.map((category) => (
           <StaggerItem key={category.slug}>
             <Link

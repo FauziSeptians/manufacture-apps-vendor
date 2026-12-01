@@ -9,7 +9,7 @@ export default function PartnerSection() {
   return (
     <section
       id="partner"
-      className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-x-16 gap-y-14 bg-[var(--partner-bg)] px-[clamp(16px,4vw,64px)] py-24 text-[var(--ink)]"
+      className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-x-16 gap-y-14 bg-[var(--partner-bg)] px-[clamp(16px,4vw,64px)] py-24 text-[var(--ink)]"
     >
       <Reveal className="flex flex-col gap-5">
         <SectionLabel>07 — Studi kasus</SectionLabel>

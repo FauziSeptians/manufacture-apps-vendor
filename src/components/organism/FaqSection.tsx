@@ -8,7 +8,7 @@ export default function FaqSection() {
   return (
     <section
       id="faq"
-      className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-x-16 gap-y-12 bg-[var(--paper)] px-[clamp(16px,4vw,64px)] pb-24 text-[var(--ink)]"
+      className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-x-16 gap-y-12 bg-[var(--paper)] px-[clamp(16px,4vw,64px)] pb-24 text-[var(--ink)]"
     >
       <Reveal>
         <SectionLabel>09 — FAQ</SectionLabel>

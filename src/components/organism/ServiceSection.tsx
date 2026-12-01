@@ -8,7 +8,7 @@ export default function ServiceSection() {
   return (
     <section
       id="layanan"
-      className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-x-16 gap-y-12 bg-[var(--paper)] px-[clamp(16px,4vw,64px)] pb-24"
+      className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-x-16 gap-y-12 bg-[var(--paper)] px-[clamp(16px,4vw,64px)] pb-24"
     >
       <Reveal className="flex flex-col gap-5">
         <SectionLabel>02 — Layanan</SectionLabel>

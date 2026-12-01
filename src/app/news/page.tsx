@@ -41,7 +41,7 @@ export default function NewsIndexPage() {
         </h1>
       </Reveal>
 
-      <Stagger className="grid grid-cols-[repeat(auto-fit,minmax(320px,1fr))] gap-6">
+      <Stagger className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] gap-6">
         {POSTS.map((post, idx) => (
           <StaggerItem key={post.id}>
             <Link

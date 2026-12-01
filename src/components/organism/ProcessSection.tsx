@@ -21,7 +21,7 @@ export default function ProcessSection() {
 
       <ProcessProgress />
 
-      <Stagger className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-0">
+      <Stagger className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,220px),1fr))] gap-0">
         {PROCESS_STEPS.map((step) => (
           <StaggerItem
             key={step.n}

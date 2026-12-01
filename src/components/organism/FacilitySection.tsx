@@ -26,7 +26,7 @@ export default function FacilitySection() {
         </h2>
       </Reveal>
 
-      <Stagger className="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-5">
+      <Stagger className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-5">
         {FACILITIES_HIGHLIGHT.map((item) => (
           <StaggerItem key={item.title}>
             <figure className="group m-0 flex flex-col gap-3.5 transition-transform duration-300 ease-out motion-safe:hover:-translate-y-1">

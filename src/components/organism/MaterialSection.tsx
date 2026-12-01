@@ -8,7 +8,7 @@ export default function MaterialSection() {
   return (
     <section
       id="material"
-      className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-x-16 gap-y-14 bg-[var(--paper)] px-[clamp(16px,4vw,64px)] py-24"
+      className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-x-16 gap-y-14 bg-[var(--paper)] px-[clamp(16px,4vw,64px)] py-24"
     >
       <Reveal>
         <SectionLabel>04 — Material</SectionLabel>

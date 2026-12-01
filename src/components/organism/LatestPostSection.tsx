@@ -28,7 +28,7 @@ export default function LatestPostSection() {
         </PillButton>
       </Reveal>
 
-      <Stagger className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-5">
+      <Stagger className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-5">
         {featuredPosts.map((post, idx) => (
           <StaggerItem key={post.id}>
             <Link

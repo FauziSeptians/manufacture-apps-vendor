@@ -21,7 +21,7 @@ export default function AboutSection() {
       </Reveal>
 
       {/* Visi & Misi */}
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-5">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-5">
         <Reveal delay={0.05}>
           <div className="flex min-h-[300px] flex-col gap-4 rounded-[4px] bg-[var(--ink)] p-8 text-[var(--paper)] transition-transform duration-300 ease-out motion-safe:hover:-translate-y-1 motion-safe:hover:scale-[1.015]">
             <SectionLabel className="text-[var(--gold-on-dark)]">
@@ -52,7 +52,7 @@ export default function AboutSection() {
         <SectionLabel className="mt-18 mb-5">Tim kami</SectionLabel>
       </Reveal>
 
-      <Stagger className="grid grid-cols-[repeat(auto-fit,minmax(190px,1fr))] gap-5">
+      <Stagger className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,190px),1fr))] gap-5">
         {TEAM_DATA.map((person) => (
           <StaggerItem key={person.name}>
             <figure className="group m-0 flex flex-col gap-3 transition-transform duration-300 ease-out motion-safe:hover:-translate-y-1">

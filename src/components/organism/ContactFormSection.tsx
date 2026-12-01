@@ -96,7 +96,7 @@ export default function ContactFormSection() {
   return (
     <section
       id="kontak"
-      className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-x-16 gap-y-14 bg-[var(--contact-bg)] px-[clamp(16px,4vw,64px)] py-24 text-[var(--contact-fg)]"
+      className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-x-16 gap-y-14 bg-[var(--contact-bg)] px-[clamp(16px,4vw,64px)] py-24 text-[var(--contact-fg)]"
     >
       <Reveal className="flex flex-col gap-6">
         <SectionLabel>10 — Kontak</SectionLabel>
@@ -172,7 +172,7 @@ export default function ContactFormSection() {
             />
           </label>
 
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-[18px]">
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] gap-[18px]">
             <label className="flex flex-col gap-2 text-[14px] leading-[1.2] font-medium">
               <span>Jenis tas</span>
               <select

@@ -21,7 +21,7 @@ export function Stagger({
       variants={stagger(gap)}
       initial="hidden"
       whileInView="show"
-      viewport={{ once: true, amount: 0.12 }}
+      viewport={{ once: true, amount: 'some' }}
     >
       {children}
     </motion.div>

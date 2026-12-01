@@ -129,7 +129,10 @@ export default async function ProductCategoryPage({ params }: Props) {
           </span>
         </div>
 
-        <Stagger className="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-6">
+        <Stagger
+          gap={0.04}
+          className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-6"
+        >
           {items.map((item, idx) => (
             <StaggerItem key={item.title}>
               <article className="group flex h-full flex-col justify-between gap-4 rounded-[4px] border-[1.5px] border-[var(--ink)] bg-[var(--paper)] p-4 transition-transform duration-300 ease-out motion-safe:hover:-translate-y-1 motion-safe:hover:scale-[1.015]">
