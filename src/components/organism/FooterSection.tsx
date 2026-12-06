@@ -2,7 +2,7 @@ import { Reveal } from '@/components/motion/Reveal';
 
 export default function FooterSection() {
   return (
-    <footer className="bg-[var(--ink)] px-[clamp(16px,4vw,64px)] pt-16 pb-8 text-[var(--paper)]">
+    <footer className="bg-[var(--night)] px-[clamp(16px,4vw,64px)] pt-16 pb-8 text-[var(--day)]">
       <Reveal>
         <div
           aria-hidden="true"
@@ -12,7 +12,7 @@ export default function FooterSection() {
         </div>
       </Reveal>
 
-      <div className="mt-10 flex flex-wrap justify-between gap-x-12 gap-y-6 border-t border-[var(--muted)] pt-6 text-[14px]">
+      <div className="mt-10 flex flex-wrap justify-between gap-x-12 gap-y-6 border-t border-[var(--night-line)] pt-6 text-[14px]">
         <div className="max-w-[340px] text-[var(--on-dark-muted)]">
           PT. Wartiwan Industri Nusantara. Pabrik tas dan konveksi tas B2B &amp;
           OEM di Bandung.

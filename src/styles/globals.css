@@ -14,7 +14,11 @@
 
   --color-paper: var(--paper);
   --color-ink: var(--ink);
-  --color-muted-ink: var(--muted);
+  --color-muted-ink: var(--ink-muted);
+  --color-line: var(--line);
+  --color-night: var(--night);
+  --color-day: var(--day);
+  --color-on-gold: var(--on-gold);
   --color-gold: var(--gold);
   --color-gold-on-dark: var(--gold-on-dark);
   --color-gold-light: var(--gold-light);
@@ -59,6 +63,26 @@
   --border: #16161a;
   --input: #16161a;
   --ring: #2b6cb0;
+}
+
+/* Token shadcn untuk tema gelap (selaras dengan tokens/colors.css) */
+.dark {
+  --background: #131315;
+  --foreground: #f3f1ea;
+  --card: #1d1e22;
+  --card-foreground: #f3f1ea;
+  --popover: #1d1e22;
+  --popover-foreground: #f3f1ea;
+  --primary: #f3f1ea;
+  --primary-foreground: #131315;
+  --muted: #1d1e22;
+  --muted-foreground: #a9acb2;
+  --accent: #24211a;
+  --accent-foreground: #f3f1ea;
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: #666a72;
+  --input: #666a72;
+  --ring: #8ab4f8;
 }
 
 html {

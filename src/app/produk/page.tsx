@@ -17,21 +17,21 @@ export const metadata: Metadata = {
 
 export default function ProductIndexPage() {
   return (
-    <main className="min-h-screen bg-white pb-24">
+    <main className="min-h-screen bg-[var(--paper)] pb-24 text-[var(--ink)]">
       <div className="container mx-auto px-6 pt-32 pb-12">
-        <nav aria-label="Breadcrumb" className="mb-8 text-sm text-slate-500">
-          <Link href="/" className="font-semibold text-amber-600">
+        <nav aria-label="Breadcrumb" className="mb-8 text-sm text-[var(--ink-muted)]">
+          <Link href="/" className="font-semibold text-[var(--ink)] underline underline-offset-4">
             Beranda
           </Link>{' '}
           / <span>Produk</span>
         </nav>
-        <p className="text-xs font-bold tracking-[0.4em] text-amber-500 uppercase">
+        <p className="text-xs font-bold tracking-[0.4em] text-[var(--ink-muted)] uppercase">
           Konveksi Tas B2B &amp; OEM
         </p>
-        <h1 className="mt-4 max-w-3xl text-4xl leading-[1.1] font-bold text-slate-900 uppercase md:text-6xl">
+        <h1 className="mt-4 max-w-3xl text-4xl leading-[1.1] font-bold text-[var(--ink)] uppercase md:text-6xl">
           Katalog Tas Custom Pabrik Bandung
         </h1>
-        <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-600">
+        <p className="mt-6 max-w-3xl text-lg leading-8 text-[var(--ink-muted)]">
           Pilih jenis tas yang ingin diproduksi. Semua produk tersedia dengan
           minimal order 50 pcs dan branding kustom (bordir &amp; sablon).
         </p>
@@ -55,7 +55,7 @@ export default function ProductIndexPage() {
               <li key={p.slug}>
                 <Link
                   href={`/produk/${p.slug}`}
-                  className="group block overflow-hidden rounded-3xl bg-slate-50 transition hover:bg-slate-100"
+                  className="group block overflow-hidden rounded-3xl bg-[var(--silver-light)] transition hover:bg-[var(--silver)]"
                 >
                   <SafeImage
                     src={items[0].url}
@@ -66,10 +66,10 @@ export default function ProductIndexPage() {
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <div className="p-5">
-                    <h2 className="text-lg font-bold text-slate-900">
+                    <h2 className="text-lg font-bold text-[var(--ink)]">
                       {p.name}
                     </h2>
-                    <p className="mt-1 text-sm text-slate-500">
+                    <p className="mt-1 text-sm text-[var(--ink-muted)]">
                       {items.length} model
                     </p>
                   </div>

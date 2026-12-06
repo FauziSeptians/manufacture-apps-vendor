@@ -1,46 +1,174 @@
-/* Wartiwan Editorial Industrial Design Tokens */
-:root,
-[data-palette='emas-perak'] {
+/*
+ * Wartiwan Editorial Industrial — Design Tokens (light + dark)
+ *
+ * Dua lapis token:
+ *
+ * 1. SURFACE tokens (di <html>) — mengikuti tema.
+ *    :root  = tema terang (default)
+ *    .dark  = tema gelap (class `dark` dipasang di <html> oleh ThemeToggle /
+ *             skrip inisialisasi di layout.tsx)
+ *
+ * 2. PALETTE tokens (di <body data-palette="...">) — varian warna brand
+ *    (emas-perak | perak-emas | emas-hitam), masing-masing punya versi terang
+ *    dan gelap. Palet hanya mengatur hero, partner, dan kontak.
+ *
+ * Aturan pemakaian di komponen:
+ *   --paper / --ink        permukaan halaman & teks di atasnya (ikut tema)
+ *   --night / --day        blok yang SELALU gelap (Proses, Footer, kartu Visi)
+ *   --on-gold              teks di atas blok emas (selalu gelap)
+ *   --line / --line-soft   garis & border (jangan pakai --ink untuk border)
+ *   --ink-muted            teks sekunder
+ *
+ * Catatan: token teks sekunder bernama --ink-muted (bukan --muted) supaya tidak
+ * bentrok dengan token --muted milik shadcn di globals.css.
+ */
+
+/* ---------------------------------------------------------------- SURFACE */
+:root {
+  color-scheme: light;
+
   --paper: #fafaf8;
   --ink: #16161a;
-  --muted: #4a4d52;
+  --ink-muted: #4a4d52;
+
   --gold: #c9a24a;
   --gold-on-dark: #d9b45a;
   --gold-light: #f0e4c3;
+  --on-gold: #16161a;
   --silver: #cdd0d4;
   --silver-light: #e3e5e8;
-  --on-dark-muted: #c9ccd0;
-  --focus-ring: #2b6cb0;
 
-  /* Theme-mapped semantic tokens (Varian A: Emas & Perak - default) */
+  --on-dark-muted: #c9ccd0;
+
+  --line: #16161a;
+  --line-soft: rgb(22 22 26 / 0.12);
+
+  /* Blok yang selalu gelap di tema apa pun */
+  --night: #16161a;
+  --day: #fafaf8;
+  --night-line: #4a4d52;
+
+  --hover-tint: rgb(0 0 0 / 0.04);
+  --image-bg: rgb(0 0 0 / 0.05);
+  --danger: #b42318;
+  --focus-ring: #2b6cb0;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --paper: #131315;
+  --ink: #f3f1ea;
+  --ink-muted: #a9acb2;
+
+  /* Emas tetap sama (brand); blok emas selalu memakai teks --on-gold */
+  --gold-light: #24211a;
+  --silver: #2a2c31;
+  --silver-light: #1d1e22;
+
+  --line: #666a72;
+  --line-soft: rgb(243 241 234 / 0.12);
+
+  --night: #0a0a0b;
+  --day: #f3f1ea;
+  --night-line: #33353a;
+
+  --hover-tint: rgb(255 255 255 / 0.05);
+  --image-bg: rgb(255 255 255 / 0.06);
+  --danger: #ff9b8f;
+  --focus-ring: #8ab4f8;
+}
+
+/* ---------------------------------------------------------- PALETTE: LIGHT */
+/* A. Emas & Perak (default) */
+:root,
+[data-palette='emas-perak'] {
   --hero-bg: var(--gold);
-  --hero-fg: var(--ink);
-  --hero-word: var(--ink);
+  --hero-fg: #16161a;
+  --hero-word: #16161a;
   --partner-bg: var(--silver-light);
   --contact-bg: var(--gold);
-  --contact-fg: var(--ink);
-  --contact-btn-bg: var(--ink);
-  --contact-btn-fg: var(--paper);
+  --contact-fg: #16161a;
+  --contact-btn-bg: #16161a;
+  --contact-btn-fg: #fafaf8;
+  --field-bg: var(--paper);
+  --field-fg: var(--ink);
+  --field-border: var(--line);
 }
 
+/* B. Perak & Emas */
 [data-palette='perak-emas'] {
   --hero-bg: var(--silver);
-  --hero-fg: var(--ink);
-  --hero-word: var(--ink);
+  --hero-fg: #16161a;
+  --hero-word: #16161a;
   --partner-bg: var(--gold-light);
   --contact-bg: var(--silver);
-  --contact-fg: var(--ink);
-  --contact-btn-bg: var(--ink);
-  --contact-btn-fg: var(--paper);
+  --contact-fg: #16161a;
+  --contact-btn-bg: #16161a;
+  --contact-btn-fg: #fafaf8;
+  --field-bg: var(--paper);
+  --field-fg: var(--ink);
+  --field-border: var(--line);
 }
 
+/* C. Emas & Hitam */
 [data-palette='emas-hitam'] {
-  --hero-bg: var(--ink);
-  --hero-fg: var(--paper);
+  --hero-bg: #16161a;
+  --hero-fg: #fafaf8;
   --hero-word: var(--gold-on-dark);
   --partner-bg: var(--silver-light);
-  --contact-bg: var(--ink);
-  --contact-fg: var(--paper);
+  --contact-bg: #16161a;
+  --contact-fg: #fafaf8;
   --contact-btn-bg: var(--gold-on-dark);
-  --contact-btn-fg: var(--ink);
+  --contact-btn-fg: #16161a;
+  --field-bg: var(--paper);
+  --field-fg: var(--ink);
+  --field-border: var(--line);
+}
+
+/* ----------------------------------------------------------- PALETTE: DARK */
+/* A. Emas & Perak — hero grafit dengan wordmark emas, kontak tetap blok emas */
+.dark,
+.dark [data-palette='emas-perak'] {
+  --hero-bg: var(--silver-light);
+  --hero-fg: var(--ink);
+  --hero-word: var(--gold-on-dark);
+  --partner-bg: var(--silver-light);
+  --contact-bg: var(--gold);
+  --contact-fg: var(--on-gold);
+  --contact-btn-bg: var(--night);
+  --contact-btn-fg: var(--day);
+  --field-bg: var(--paper);
+  --field-fg: var(--ink);
+  --field-border: var(--paper);
+}
+
+/* B. Perak & Emas — nuansa perak gelap, aksen emas di tombol */
+.dark [data-palette='perak-emas'] {
+  --hero-bg: #24262b;
+  --hero-fg: var(--ink);
+  --hero-word: #cdd0d4;
+  --partner-bg: var(--gold-light);
+  --contact-bg: #24262b;
+  --contact-fg: var(--ink);
+  --contact-btn-bg: var(--gold-on-dark);
+  --contact-btn-fg: var(--on-gold);
+  --field-bg: var(--paper);
+  --field-fg: var(--ink);
+  --field-border: var(--line);
+}
+
+/* C. Emas & Hitam — paling gelap, wordmark dan tombol emas */
+.dark [data-palette='emas-hitam'] {
+  --hero-bg: var(--night);
+  --hero-fg: var(--ink);
+  --hero-word: var(--gold-on-dark);
+  --partner-bg: var(--silver-light);
+  --contact-bg: var(--night);
+  --contact-fg: var(--ink);
+  --contact-btn-bg: var(--gold-on-dark);
+  --contact-btn-fg: var(--on-gold);
+  --field-bg: var(--paper);
+  --field-fg: var(--ink);
+  --field-border: var(--line);
 }

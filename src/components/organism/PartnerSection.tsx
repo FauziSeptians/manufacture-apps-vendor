@@ -32,11 +32,11 @@ export default function PartnerSection() {
         <Reveal>
           <SectionLabel className="mb-4">Dipercaya brand</SectionLabel>
         </Reveal>
-        <Stagger className="grid grid-cols-3 border-t-[1.5px] border-l-[1.5px] border-[var(--ink)]">
+        <Stagger className="grid grid-cols-3 border-t-[1.5px] border-l-[1.5px] border-[var(--line)]">
           {PARTNER_BRANDS.map((brand) => (
             <StaggerItem
               key={brand.name}
-              className="group flex min-h-[104px] flex-col items-center justify-center gap-2 border-r-[1.5px] border-b-[1.5px] border-[var(--ink)] p-3 text-center transition-colors duration-200 hover:bg-black/[0.04]"
+              className="group flex min-h-[104px] flex-col items-center justify-center gap-2 border-r-[1.5px] border-b-[1.5px] border-[var(--line)] p-3 text-center transition-colors duration-200 hover:bg-[var(--hover-tint)]"
             >
               <div className="relative h-10 w-24">
                 <SafeImage
@@ -45,7 +45,7 @@ export default function PartnerSection() {
                   fill
                   compact
                   sizes="96px"
-                  className="object-contain opacity-90 grayscale contrast-125 mix-blend-multiply transition-transform duration-300 ease-out motion-safe:group-hover:scale-110"
+                  className="object-contain opacity-90 grayscale contrast-125 mix-blend-multiply dark:opacity-80 dark:invert dark:mix-blend-screen transition-transform duration-300 ease-out motion-safe:group-hover:scale-110"
                 />
               </div>
               <span className="text-[11px] font-semibold tracking-[0.08em] uppercase">

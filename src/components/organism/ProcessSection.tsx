@@ -8,7 +8,7 @@ export default function ProcessSection() {
   return (
     <section
       id="proses"
-      className="bg-[var(--ink)] px-[clamp(16px,4vw,64px)] py-24 text-[var(--paper)]"
+      className="bg-[var(--night)] px-[clamp(16px,4vw,64px)] py-24 text-[var(--day)]"
     >
       <Reveal>
         <SectionLabel>03 — Proses</SectionLabel>

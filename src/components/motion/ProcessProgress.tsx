@@ -32,12 +32,12 @@ export function DrawLine({ className = '' }: { className?: string }) {
   const reduce = useReducedMotion();
 
   if (reduce) {
-    return <div className={`h-[1.5px] w-full bg-[var(--ink)] ${className}`} />;
+    return <div className={`h-[1.5px] w-full bg-[var(--line)] ${className}`} />;
   }
 
   return (
     <motion.div
-      className={`h-[1.5px] w-full origin-left bg-[var(--ink)] ${className}`}
+      className={`h-[1.5px] w-full origin-left bg-[var(--line)] ${className}`}
       initial={{ scaleX: 0 }}
       whileInView={{ scaleX: 1 }}
       viewport={{ once: true }}

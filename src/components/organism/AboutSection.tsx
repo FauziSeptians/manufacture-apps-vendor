@@ -23,7 +23,7 @@ export default function AboutSection() {
       {/* Visi & Misi */}
       <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-5">
         <Reveal delay={0.05}>
-          <div className="flex min-h-[300px] flex-col gap-4 rounded-[4px] bg-[var(--ink)] p-8 text-[var(--paper)] transition-transform duration-300 ease-out motion-safe:hover:-translate-y-1 motion-safe:hover:scale-[1.015]">
+          <div className="flex min-h-[300px] flex-col gap-4 rounded-[4px] bg-[var(--night)] p-8 text-[var(--day)] transition-transform duration-300 ease-out motion-safe:hover:-translate-y-1 motion-safe:hover:scale-[1.015]">
             <SectionLabel className="text-[var(--gold-on-dark)]">
               {VISION_MISSION.vision.label}
             </SectionLabel>
@@ -37,7 +37,7 @@ export default function AboutSection() {
         </Reveal>
 
         <Reveal delay={0.12}>
-          <div className="flex min-h-[300px] flex-col gap-4 rounded-[4px] bg-[var(--gold)] p-8 text-[var(--ink)] transition-transform duration-300 ease-out motion-safe:hover:-translate-y-1 motion-safe:hover:scale-[1.015]">
+          <div className="flex min-h-[300px] flex-col gap-4 rounded-[4px] bg-[var(--gold)] p-8 text-[var(--on-gold)] transition-transform duration-300 ease-out motion-safe:hover:-translate-y-1 motion-safe:hover:scale-[1.015]">
             <SectionLabel>{VISION_MISSION.mission.label}</SectionLabel>
             <h3 className="font-display text-[40px] leading-[1.05] font-normal uppercase">
               {VISION_MISSION.mission.title}
@@ -69,7 +69,7 @@ export default function AboutSection() {
                 <div className="text-[17px] leading-[1.25] font-semibold text-[var(--ink)]">
                   {person.name}
                 </div>
-                <div className="text-[14px] text-[var(--muted)]">
+                <div className="text-[14px] text-[var(--ink-muted)]">
                   {person.role}
                 </div>
               </figcaption>
