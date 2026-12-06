@@ -11,6 +11,7 @@ interface PillButtonProps {
   type?: 'button' | 'submit' | 'reset';
   disabled?: boolean;
   external?: boolean;
+  download?: string;
 }
 
 export function ArrowUpRightIcon() {
@@ -41,6 +42,7 @@ export function PillButton({
   type = 'button',
   disabled = false,
   external = false,
+  download,
 }: PillButtonProps) {
   const baseClasses =
     'inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border-[1.5px] px-[22px] text-[14px] leading-none font-medium transition-opacity duration-150';
@@ -67,6 +69,13 @@ export function PillButton({
   );
 
   if (href) {
+    if (download) {
+      return (
+        <a href={href} download={download} className={classes}>
+          {content}
+        </a>
+      );
+    }
     if (external) {
       return (
         <a

@@ -111,9 +111,17 @@ export default async function ProductCategoryPage({ params }: Props) {
             <div className="text-[14px] font-medium">
               Minimal order 50 pcs · Custom bordir, sablon &amp; material
             </div>
-            <div>
+            <div className="flex flex-wrap gap-3">
               <PillButton href="/#kontak" variant="solid">
                 Minta Sampel {category.name}
+              </PillButton>
+              <PillButton
+                href="/katalog-wartiwan.pdf"
+                download="Katalog-Wartiwan-Industri-Nusantara.pdf"
+                variant="outline"
+                arrow
+              >
+                Unduh Katalog PDF
               </PillButton>
             </div>
           </div>

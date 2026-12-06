@@ -42,6 +42,14 @@ export default function HeroSection() {
           <PillButton href="#produk" variant="outline">
             Lihat Katalog
           </PillButton>
+          <PillButton
+            href="/katalog-wartiwan.pdf"
+            download="Katalog-Wartiwan-Industri-Nusantara.pdf"
+            variant="outline"
+            arrow
+          >
+            Unduh Katalog PDF
+          </PillButton>
         </Reveal>
       </section>
     </>

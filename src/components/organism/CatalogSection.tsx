@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import SafeImage from '@/components/atom/ImageOptimize';
-import { ArrowUpRightIcon } from '@/components/atom/PillButton';
+import { ArrowUpRightIcon, PillButton } from '@/components/atom/PillButton';
 import { SectionLabel } from '@/components/atom/SectionLabel';
 import { Parallax } from '@/components/motion/Parallax';
 import { Reveal } from '@/components/motion/Reveal';
@@ -28,10 +28,22 @@ export default function CatalogSection() {
             brand Anda.
           </h2>
         </div>
-        <p className="m-0 max-w-[380px] text-[var(--muted)]">
-          Delapan lini tas, semuanya bisa dibuat custom sesuai desain dan
-          spesifikasi brand. Minimal order 50 pcs per artikel.
-        </p>
+        <div className="flex max-w-[380px] flex-col gap-4">
+          <p className="m-0 text-[var(--muted)]">
+            Delapan lini tas, semuanya bisa dibuat custom sesuai desain dan
+            spesifikasi brand. Minimal order 50 pcs per artikel.
+          </p>
+          <div>
+            <PillButton
+              href="/katalog-wartiwan.pdf"
+              download="Katalog-Wartiwan-Industri-Nusantara.pdf"
+              variant="outline"
+              arrow
+            >
+              Unduh Katalog PDF
+            </PillButton>
+          </div>
+        </div>
       </Reveal>
 
       <Stagger

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import SafeImage from '@/components/atom/ImageOptimize';
+import { PillButton } from '@/components/atom/PillButton';
 import { product } from '@/data/product';
 import { PRODUCT_PAGES } from '@/data/productPages';
 
@@ -34,6 +35,16 @@ export default function ProductIndexPage() {
           Pilih jenis tas yang ingin diproduksi. Semua produk tersedia dengan
           minimal order 50 pcs dan branding kustom (bordir &amp; sablon).
         </p>
+        <div className="mt-6">
+          <PillButton
+            href="/katalog-wartiwan.pdf"
+            download="Katalog-Wartiwan-Industri-Nusantara.pdf"
+            variant="solid"
+            arrow
+          >
+            Unduh Katalog PDF
+          </PillButton>
+        </div>
       </div>
 
       <section className="container mx-auto px-6 py-8">
