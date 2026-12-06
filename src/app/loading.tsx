@@ -10,7 +10,7 @@ export default function Loading() {
       <div className="h-[3px] w-48 overflow-hidden rounded-full bg-[var(--silver)]">
         <div className="h-full w-1/2 animate-[loading-bar_1s_ease-in-out_infinite] bg-[var(--ink)]" />
       </div>
-      <div className="text-[12px] font-medium tracking-[0.14em] text-[var(--muted)] uppercase">
+      <div className="text-[12px] font-medium tracking-[0.14em] text-[var(--ink-muted)] uppercase">
         Memuat halaman...
       </div>
     </div>

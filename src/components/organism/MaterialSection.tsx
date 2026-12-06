@@ -17,7 +17,7 @@ export default function MaterialSection() {
           <br />
           jahitan presisi.
         </h2>
-        <p className="m-0 max-w-[420px] text-[var(--muted)]">
+        <p className="m-0 max-w-[420px] text-[var(--ink-muted)]">
           Kami memakai material Cordura dan aksesoris YKK serta acetal untuk tas
           yang tahan dipakai harian.
         </p>
@@ -31,7 +31,7 @@ export default function MaterialSection() {
               <div className="font-display text-[36px] leading-none text-[var(--ink)] uppercase">
                 {mat.name}
               </div>
-              <div className="max-w-[300px] text-[15px] text-[var(--muted)]">
+              <div className="max-w-[300px] text-[15px] text-[var(--ink-muted)]">
                 {mat.desc}
               </div>
             </div>

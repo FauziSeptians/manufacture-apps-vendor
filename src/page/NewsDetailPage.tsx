@@ -21,7 +21,7 @@ export default function NewsDetailPage({
   return (
     <main className="min-h-screen bg-[var(--paper)] text-[var(--ink)]">
       {/* Header Article */}
-      <section className="border-b-[1.5px] border-[var(--ink)] px-[clamp(16px,4vw,64px)] pt-14 pb-12">
+      <section className="border-b-[1.5px] border-[var(--line)] px-[clamp(16px,4vw,64px)] pt-14 pb-12">
         <div className="mb-8 flex flex-wrap gap-6">
           <Link
             href="/"
@@ -31,7 +31,7 @@ export default function NewsDetailPage({
           </Link>
           <Link
             href="/news"
-            className="inline-flex min-h-[44px] items-center text-[13px] font-medium tracking-[0.12em] text-[var(--muted)] uppercase transition-opacity hover:opacity-65"
+            className="inline-flex min-h-[44px] items-center text-[13px] font-medium tracking-[0.12em] text-[var(--ink-muted)] uppercase transition-opacity hover:opacity-65"
           >
             Semua berita
           </Link>
@@ -75,7 +75,7 @@ export default function NewsDetailPage({
       </section>
 
       {/* Other News */}
-      <section className="border-t-[1.5px] border-[var(--ink)] bg-[var(--silver-light)] px-[clamp(16px,4vw,64px)] py-20">
+      <section className="border-t-[1.5px] border-[var(--line)] bg-[var(--silver-light)] px-[clamp(16px,4vw,64px)] py-20">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
           <div>
             <SectionLabel>Baca juga</SectionLabel>
@@ -93,7 +93,7 @@ export default function NewsDetailPage({
               className="group flex flex-col justify-between gap-4 rounded-[4px] bg-[var(--paper)] p-6 transition-transform duration-300 ease-out motion-safe:hover:-translate-y-1.5 motion-safe:hover:scale-[1.02]"
             >
               <div>
-                <SectionLabel className="text-[var(--muted)]">
+                <SectionLabel className="text-[var(--ink-muted)]">
                   {other.category} · {other.date}
                 </SectionLabel>
                 <h3 className="font-display mt-3 text-[28px] leading-[1.08] font-normal uppercase">

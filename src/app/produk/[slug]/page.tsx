@@ -87,7 +87,7 @@ export default async function ProductCategoryPage({ params }: Props) {
       />
 
       {/* Header Banner */}
-      <section className="border-b-[1.5px] border-[var(--ink)] bg-[var(--hero-bg)] px-[clamp(16px,4vw,64px)] py-16 text-[var(--hero-fg)]">
+      <section className="border-b-[1.5px] border-[var(--line)] bg-[var(--hero-bg)] px-[clamp(16px,4vw,64px)] py-16 text-[var(--hero-fg)]">
         <div className="mb-8">
           <Link
             href="/#produk"
@@ -132,7 +132,7 @@ export default async function ProductCategoryPage({ params }: Props) {
       <section className="px-[clamp(16px,4vw,64px)] py-20">
         <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
           <SectionLabel>{items.length} Artikel tersedia</SectionLabel>
-          <span className="text-[14px] text-[var(--muted)]">
+          <span className="text-[14px] text-[var(--ink-muted)]">
             Semua artikel dapat disesuaikan spesifikasi &amp; brandingnya
           </span>
         </div>
@@ -143,7 +143,7 @@ export default async function ProductCategoryPage({ params }: Props) {
         >
           {items.map((item, idx) => (
             <StaggerItem key={item.title}>
-              <article className="group flex h-full flex-col justify-between gap-4 rounded-[4px] border-[1.5px] border-[var(--ink)] bg-[var(--paper)] p-4 transition-transform duration-300 ease-out motion-safe:hover:-translate-y-1 motion-safe:hover:scale-[1.015]">
+              <article className="group flex h-full flex-col justify-between gap-4 rounded-[4px] border-[1.5px] border-[var(--line)] bg-[var(--paper)] p-4 transition-transform duration-300 ease-out motion-safe:hover:-translate-y-1 motion-safe:hover:scale-[1.015]">
                 <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[4px] bg-[var(--silver-light)]">
                   <SafeImage
                     src={item.url}
@@ -154,14 +154,14 @@ export default async function ProductCategoryPage({ params }: Props) {
                   />
                 </div>
                 <div className="flex flex-col gap-2 pt-1">
-                  <div className="flex items-center justify-between text-[12px] font-medium tracking-[0.08em] text-[var(--muted)] uppercase">
+                  <div className="flex items-center justify-between text-[12px] font-medium tracking-[0.08em] text-[var(--ink-muted)] uppercase">
                     <span>{String(idx + 1).padStart(2, '0')}</span>
                     <span>MOQ 50 pcs</span>
                   </div>
                   <h2 className="font-display text-[28px] leading-none font-normal uppercase">
                     {item.title}
                   </h2>
-                  <p className="m-0 line-clamp-3 text-[14px] text-[var(--muted)]">
+                  <p className="m-0 line-clamp-3 text-[14px] text-[var(--ink-muted)]">
                     {item.description.id}
                   </p>
                 </div>
@@ -172,7 +172,7 @@ export default async function ProductCategoryPage({ params }: Props) {
       </section>
 
       {/* Other Categories */}
-      <section className="border-t-[1.5px] border-[var(--ink)] bg-[var(--silver-light)] px-[clamp(16px,4vw,64px)] py-16">
+      <section className="border-t-[1.5px] border-[var(--line)] bg-[var(--silver-light)] px-[clamp(16px,4vw,64px)] py-16">
         <SectionLabel className="mb-6">Kategori lainnya</SectionLabel>
         <div className="flex flex-wrap gap-3">
           {otherCategories.map((cat) => (

@@ -8,7 +8,7 @@ import { Stagger, StaggerItem } from '@/components/motion/Stagger';
 import { CATEGORIES, type CategoryItem } from '@/data/content';
 
 const TONE_MAP: Record<CategoryItem['tone'], string> = {
-  gold: 'bg-[var(--gold)] text-[var(--ink)]',
+  gold: 'bg-[var(--gold)] text-[var(--on-gold)]',
   'silver-light': 'bg-[var(--silver-light)] text-[var(--ink)]',
   silver: 'bg-[var(--silver)] text-[var(--ink)]',
 };
@@ -29,7 +29,7 @@ export default function CatalogSection() {
           </h2>
         </div>
         <div className="flex max-w-[380px] flex-col gap-4">
-          <p className="m-0 text-[var(--muted)]">
+          <p className="m-0 text-[var(--ink-muted)]">
             Delapan lini tas, semuanya bisa dibuat custom sesuai desain dan
             spesifikasi brand. Minimal order 50 pcs per artikel.
           </p>
@@ -63,7 +63,7 @@ export default function CatalogSection() {
 
               <Parallax
                 distance={20}
-                className="relative aspect-[4/5] w-full overflow-hidden rounded-[4px] bg-black/5"
+                className="relative aspect-[4/5] w-full overflow-hidden rounded-[4px] bg-[var(--image-bg)]"
               >
                 <SafeImage
                   src={category.image}

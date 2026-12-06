@@ -36,7 +36,7 @@ export default function LatestPostSection() {
               className={`group flex min-h-[320px] flex-col justify-between gap-4 rounded-[4px] p-7 transition-transform duration-300 ease-out motion-safe:hover:-translate-y-1.5 motion-safe:hover:scale-[1.02] ${
                 idx === 0
                   ? 'bg-[var(--silver-light)] text-[var(--ink)]'
-                  : 'bg-[var(--gold)] text-[var(--ink)]'
+                  : 'bg-[var(--gold)] text-[var(--on-gold)]'
               }`}
             >
               <SectionLabel>

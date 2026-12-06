@@ -66,12 +66,12 @@ export function NavigationLoader() {
       className="pointer-events-none fixed inset-0 z-[100]"
     >
       {/* Top Progress Bar */}
-      <div className="fixed top-0 right-0 left-0 h-[3px] overflow-hidden bg-[var(--ink)]/15">
+      <div className="fixed top-0 right-0 left-0 h-[3px] overflow-hidden bg-[var(--line-soft)]">
         <div className="h-full w-1/2 animate-[loading-bar_1s_ease-in-out_infinite] bg-[var(--gold)]" />
       </div>
 
       {/* Subtle Bottom-Right Indicator */}
-      <div className="fixed right-6 bottom-6 flex items-center gap-3 rounded-full border-[1.5px] border-[var(--gold-on-dark)] bg-[var(--ink)] px-5 py-2.5 text-[13px] font-medium tracking-[0.06em] text-[var(--paper)] uppercase shadow-lg">
+      <div className="fixed right-6 bottom-6 flex items-center gap-3 rounded-full border-[1.5px] border-[var(--gold-on-dark)] bg-[var(--night)] px-5 py-2.5 text-[13px] font-medium tracking-[0.06em] text-[var(--day)] uppercase shadow-lg">
         <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-[var(--gold-on-dark)]" />
         <span>Memuat halaman...</span>
       </div>

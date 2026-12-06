@@ -15,7 +15,7 @@ export default function ServiceSection() {
         <h2 className="font-display m-0 text-[clamp(40px,5.4vw,80px)] leading-[0.98] font-normal text-[var(--ink)] uppercase">
           Pabrik tas Bandung untuk brand fashion &amp; merchandise.
         </h2>
-        <p className="m-0 max-w-[440px] text-[var(--muted)]">
+        <p className="m-0 max-w-[440px] text-[var(--ink-muted)]">
           PT. Wartiwan Industri Nusantara adalah pabrik tas dan konveksi tas B2B
           &amp; OEM di Cibiru, Kota Bandung. Kami memproduksi tas custom untuk
           brand fashion, olahraga, dan merchandise perusahaan, dari pengembangan

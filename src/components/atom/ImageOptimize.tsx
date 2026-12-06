@@ -68,7 +68,7 @@ export function SafeImage({
           role="img"
           aria-label={alt}
           className={cn(
-            'flex h-full w-full flex-col items-center justify-center gap-2 bg-[var(--silver-light)] p-3 text-center text-[var(--muted)]',
+            'flex h-full w-full flex-col items-center justify-center gap-2 bg-[var(--silver-light)] p-3 text-center text-[var(--ink-muted)]',
             fill && 'absolute inset-0'
           )}
         >

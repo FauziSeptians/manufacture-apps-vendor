@@ -24,13 +24,13 @@ export default function HeroSection() {
       </section>
 
       {/* Strip Intro */}
-      <section className="flex flex-wrap items-center justify-between gap-x-12 gap-y-6 border-b-[1.5px] border-[var(--ink)] bg-[var(--paper)] px-[clamp(16px,4vw,64px)] py-14">
+      <section className="flex flex-wrap items-center justify-between gap-x-12 gap-y-6 border-b-[1.5px] border-[var(--line)] bg-[var(--paper)] px-[clamp(16px,4vw,64px)] py-14">
         <Reveal delay={0.1} className="flex max-w-[600px] flex-col gap-2.5">
           <p className="m-0 text-[clamp(20px,2.2vw,28px)] leading-[1.35] text-[var(--ink)]">
             Pabrik tas untuk brand fashion. Dari sampel sampai produksi massal,
             di satu tempat.
           </p>
-          <div className="text-[14px] text-[var(--muted)]">
+          <div className="text-[14px] text-[var(--ink-muted)]">
             Minimal order 50 pcs · Kapasitas 10.000+ unit per bulan
           </div>
         </Reveal>

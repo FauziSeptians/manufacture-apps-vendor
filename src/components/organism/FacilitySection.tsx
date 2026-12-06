@@ -46,7 +46,7 @@ export default function FacilitySection() {
                 <div className="font-display text-[28px] leading-[1.1] text-[var(--ink)] uppercase">
                   {item.title}
                 </div>
-                <div className="mt-1.5 text-[15px] text-[var(--muted)]">
+                <div className="mt-1.5 text-[15px] text-[var(--ink-muted)]">
                   {item.desc}
                 </div>
               </figcaption>

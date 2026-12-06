@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
 import { PillButton } from '@/components/atom/PillButton';
+import { ThemeToggle } from '@/components/ui/ThemeToggle';
 
 interface NavMenu {
   key: string;
@@ -21,7 +22,7 @@ export default function NavbarComponent({
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[var(--ink)]/10 bg-[var(--paper)]/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-50 border-b border-[var(--line-soft)] bg-[var(--paper)]/95 backdrop-blur-sm">
       <nav
         aria-label="Navigasi utama"
         className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 px-[clamp(16px,4vw,64px)] py-4"
@@ -47,6 +48,7 @@ export default function NavbarComponent({
         </div>
 
         <div className="flex items-center gap-3">
+          <ThemeToggle />
           <PillButton
             href="/#kontak"
             variant="solid"
@@ -60,7 +62,7 @@ export default function NavbarComponent({
             onClick={() => setOpen((prev) => !prev)}
             aria-expanded={open}
             aria-label={open ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
-            className="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-full border-[1.5px] border-[var(--ink)] text-[var(--ink)] md:hidden"
+            className="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-full border-[1.5px] border-[var(--line)] text-[var(--ink)] md:hidden"
           >
             {open ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -69,7 +71,7 @@ export default function NavbarComponent({
 
       {/* Mobile Drawer */}
       {open && (
-        <div className="border-t border-[var(--ink)]/15 bg-[var(--paper)] px-[clamp(16px,4vw,64px)] py-4 md:hidden">
+        <div className="border-t border-[var(--line-soft)] bg-[var(--paper)] px-[clamp(16px,4vw,64px)] py-4 md:hidden">
           <div className="flex flex-col gap-1">
             {menus.map((item) => (
               <Link

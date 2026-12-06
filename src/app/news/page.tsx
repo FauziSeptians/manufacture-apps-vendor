@@ -49,14 +49,14 @@ export default function NewsIndexPage() {
               className={`group flex h-full flex-col justify-between gap-5 rounded-[4px] p-6 transition-transform duration-300 ease-out motion-safe:hover:-translate-y-1.5 motion-safe:hover:scale-[1.02] ${
                 idx % 2 === 0
                   ? 'bg-[var(--silver-light)] text-[var(--ink)]'
-                  : 'bg-[var(--gold)] text-[var(--ink)]'
+                  : 'bg-[var(--gold)] text-[var(--on-gold)]'
               }`}
             >
               <div className="flex flex-col gap-4">
                 <SectionLabel>
                   {post.category} · {post.date}
                 </SectionLabel>
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[4px] bg-black/5">
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[4px] bg-[var(--image-bg)]">
                   <SafeImage
                     src={post.image}
                     alt={post.title}

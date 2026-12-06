@@ -30,7 +30,7 @@ export default function FaqSection() {
                   +
                 </span>
               </summary>
-              <p className="mt-3 mb-0 max-w-[560px] text-[var(--muted)]">
+              <p className="mt-3 mb-0 max-w-[560px] text-[var(--ink-muted)]">
                 {item.a}
               </p>
             </details>

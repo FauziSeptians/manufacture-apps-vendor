@@ -91,7 +91,7 @@ export default function ContactFormSection() {
   };
 
   const inputClass =
-    'min-h-[48px] w-full rounded-[10px] border-[1.5px] border-[var(--ink)] bg-[var(--paper)] px-3.5 py-3 text-[16px] leading-[1.4] text-[var(--ink)] placeholder:text-[var(--muted)]/70';
+    'min-h-[48px] w-full rounded-[10px] border-[1.5px] border-[var(--field-border)] bg-[var(--field-bg)] px-3.5 py-3 text-[16px] leading-[1.4] text-[var(--field-fg)] placeholder:text-[var(--ink-muted)]';
 
   return (
     <section
@@ -224,7 +224,7 @@ export default function ContactFormSection() {
           {error && (
             <div
               role="alert"
-              className="rounded-[4px] border-[1.5px] border-[var(--ink)] bg-[var(--paper)] px-4 py-3 text-[14px] font-medium text-red-700"
+              className="rounded-[4px] border-[1.5px] border-[var(--line)] bg-[var(--paper)] px-4 py-3 text-[14px] font-medium text-[var(--danger)]"
             >
               {error}
             </div>
@@ -233,7 +233,7 @@ export default function ContactFormSection() {
           {success && (
             <div
               role="status"
-              className="rounded-[4px] border-[1.5px] border-[var(--ink)] bg-[var(--paper)] px-4 py-3 text-[14px] font-medium text-[var(--ink)]"
+              className="rounded-[4px] border-[1.5px] border-[var(--line)] bg-[var(--paper)] px-4 py-3 text-[14px] font-medium text-[var(--ink)]"
             >
               Terima kasih! Permintaan Anda telah kami terima. Tim kami akan
               segera menghubungi Anda dalam 1×24 jam.

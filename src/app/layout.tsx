@@ -4,8 +4,9 @@ import LayoutTemplates from '@/components/templates/LayoutTemplates';
 import { CATEGORIES, FAQ_ITEMS } from '@/data/content';
 import { getDictionary, Locale } from '@/lib/dictionary';
 import '@/styles/globals.css';
+import { THEME_INIT_SCRIPT } from '@/components/ui/ThemeToggle';
 import { HeroUIProvider } from '@heroui/system';
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Anton, Inter } from 'next/font/google';
 import { cookies } from 'next/headers';
 import Script from 'next/script';
@@ -23,6 +24,13 @@ const inter = Inter({
   variable: '--font-inter',
   display: 'swap',
 });
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#fafaf8' },
+    { media: '(prefers-color-scheme: dark)', color: '#131315' },
+  ],
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.wartiwanindustri.com/'),
@@ -188,7 +196,15 @@ export default async function RootLayout({
   ];
 
   return (
-    <html lang="id" className={`${anton.variable} ${inter.variable}`}>
+    // suppressHydrationWarning: class `dark` ditambahkan skrip tema sebelum hydration.
+    <html
+      lang="id"
+      className={`${anton.variable} ${inter.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body
         data-palette="emas-perak"
         className="bg-[var(--paper)] text-[var(--ink)] antialiased"
